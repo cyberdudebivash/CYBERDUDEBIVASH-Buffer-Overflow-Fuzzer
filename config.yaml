@@ -1,0 +1,22 @@
+# CYBERDUDEBIVASH Buffer Overflow Fuzzer - Production Config
+# All patterns MUST use b'' prefix (bytes literals)
+
+patterns:
+  - b'A'
+  - b'B'
+  - b'\x00'
+  - b'C'      # added more variety for better pattern coverage
+
+buffer_size: 2048
+step: 50
+threads: 8
+rate_limit: 0.3
+
+# Sentinel APEX IOC endpoint (used with --ioc flag)
+ioc_source: https://intel.cyberdudebivash.com/live-feed.json
+
+# Optional: increase if your network is slow
+socket_timeout: 10
+
+# Optional: set to DEBUG for verbose output during troubleshooting
+# log_level: DEBUG
